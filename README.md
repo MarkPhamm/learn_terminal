@@ -1,5 +1,7 @@
 # Learn Terminal
 
+![learn-terminal cover: a terminal window running cd projects and ls, the title, and the 8 stages from setup to git and ssh](images/readme/readme_cover.png)
+
 An interactive, rustlings-style course for learning the terminal. It starts at `cd` and `ls` and works up to aliases, PATH, Homebrew or apt, Git and SSH keys. It works on **Mac** (zsh) and on **Windows through WSL** (Ubuntu, bash).
 
 This is the course to take before [learn_dbt](https://github.com/MarkPhamm/learn_dbt), learn_airflow and learn_spark. Those courses expect you to be comfortable in a terminal.
@@ -17,6 +19,8 @@ This is the course to take before [learn_dbt](https://github.com/MarkPhamm/learn
 ## Before you start
 
 You need a terminal before you can run the course. Follow the steps for your computer, in order. Type each command, then press **Enter**.
+
+![Two paths from no terminal to terminal-learn: on Mac, open Terminal, run xcode-select --install, install uv, clone the repo. On Windows, open PowerShell as admin, run wsl --install, reboot, open Ubuntu, install uv, clone the repo. Both end at the same course.](images/readme/readme_setup.png)
 
 ### Mac
 
@@ -114,6 +118,8 @@ The course remembers where you stopped.
 
 ## How it works
 
+![Two terminal tabs side by side. In tab 1 the course window, you press l to read the lesson, v to check, n for next. In tab 2 you do the exercise. If the check fails, fix it in tab 2 and press v again. If it passes, press n.](images/readme/readme_loop.png)
+
 The course runs in one terminal window. **Do the exercises in a second window or tab.** On Mac, press **Cmd + T**. In Windows Terminal, press **Ctrl + Shift + T**.
 
 - **Lessons**: press `l` to open the lesson in your browser. Read it, then press `n`.
@@ -123,6 +129,8 @@ The course runs in one terminal window. **Do the exercises in a second window or
 - **Your computer**: stages 5–7 change your real setup (`~/.zshrc`, Homebrew, SSH keys). Each lesson tells you how to back up first.
 
 ### Keys
+
+![Hand-drawn keycaps for l lesson, v verify, h hint, n next, p previous, x reset exercise, q quit, pressed in the course window.](images/readme/readme_keys.png)
 
 | Key | Action |
 | --- | --- |

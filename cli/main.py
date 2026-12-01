@@ -472,53 +472,56 @@ def curriculum() -> None:
         stage = stages.setdefault(item.stage_id, {"title": item.stage_title, "rows": []})
         stage["rows"].append((i + 1, item))
 
+    root = Path(__file__).resolve().parent.parent
+    current = load_state().get("current")
     rows_html: list[str] = []
     for stage in stages.values():
-        rows_html.append(f'<h2>{html.escape(stage["title"])}</h2>')
+        rows_html.append(f'<h2><span class="hl">{html.escape(stage["title"].lower())}</span></h2>')
         rows_html.append("<ul>")
         for pos, item in stage["rows"]:
-            badge = "lesson" if item.type == "lesson" else "exercise"
+            kind = "lesson" if item.type == "lesson" else "exercise"
             path = item.lesson_path
             title = html.escape(item.title)
-            id_ = html.escape(item.id)
-            if path and path.exists():
-                href = path.resolve().as_uri()
-                rows_html.append(
-                    f'<li><span class="pos">{pos:>2}.</span>'
-                    f'<span class="badge {badge}">{badge}</span>'
-                    f'<a href="{href}" target="_blank">{title}</a>'
-                    f'<span class="id">{id_}</span></li>'
-                )
-            else:
-                rows_html.append(
-                    f'<li><span class="pos">{pos:>2}.</span>'
-                    f'<span class="badge {badge}">{badge}</span>'
-                    f'<span class="missing">{title}</span>'
-                    f'<span class="id">{id_}</span></li>'
-                )
+            here = ' class="here"' if item.id == current else ""
+            label = (f'<a href="{path.resolve().as_uri()}" target="_blank">{title}</a>'
+                     if path and path.exists() else f'<span class="missing">{title}</span>')
+            note = '<span class="you">you are here</span>' if here else ""
+            rows_html.append(f'<li{here}><span class="pos">{pos}</span>'
+                             f'<span class="tag">{kind}</span>{label}{note}</li>')
         rows_html.append("</ul>")
 
+    cover = root / "images" / "readme" / "readme_cover.png"
+    cover_html = f'<img class="cover" src="{cover.as_uri()}" alt="learn-terminal cover">' if cover.exists() else ""
+    font = (root / "images" / "fonts" / "architects-daughter.woff2").as_uri()
+    # draw-like-me style: ink on white, handwriting, violet highlighter, one blue accent
     page = f"""<!DOCTYPE html>
 <html><head><meta charset="utf-8"><title>{COURSE_NAME} — curriculum</title>
 <style>
-body {{ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-       max-width: 900px; margin: 40px auto; padding: 0 24px; color: #1a1a1a; line-height: 1.5; }}
-h1 {{ margin-bottom: 4px; }} .sub {{ color: #666; margin-bottom: 32px; }}
-h2 {{ margin-top: 36px; padding-bottom: 6px; border-bottom: 1px solid #eee; }}
-ul {{ list-style: none; padding-left: 0; }}
-li {{ display: flex; align-items: baseline; gap: 10px; padding: 4px 0; }}
-.pos {{ color: #999; font-variant-numeric: tabular-nums; min-width: 28px; text-align: right; }}
-.badge {{ font-size: 0.72em; padding: 2px 8px; border-radius: 10px; text-transform: uppercase;
-         letter-spacing: 0.04em; min-width: 60px; text-align: center; }}
-.badge.lesson {{ background: #eaf3ff; color: #1f5fbf; }}
-.badge.exercise {{ background: #fff1e0; color: #b56b00; }}
-a {{ color: #1f5fbf; text-decoration: none; }} a:hover {{ text-decoration: underline; }}
-.id {{ color: #aaa; font-size: 0.85em; font-family: ui-monospace, monospace; }}
-.missing {{ color: #c00; }}
+@font-face {{ font-family: hand; src: url("{font}") format("woff2"); }}
+body {{ font-family: hand, "Comic Sans MS", cursive; background: #fff; color: #111;
+       max-width: 900px; margin: 32px auto; padding: 0 24px; line-height: 1.5; font-size: 21px; }}
+.cover {{ width: 100%; display: block; margin-bottom: 8px; }}
+.sub {{ color: #666; text-align: center; margin-bottom: 24px; }}
+h2 {{ font-weight: normal; font-size: 1.6em; margin: 36px 0 10px; }}
+.hl {{ background: rgba(124, 58, 237, 0.28); padding: 2px 14px; transform: rotate(-0.6deg);
+       display: inline-block; border-radius: 4px 14px 6px 12px / 12px 4px 14px 6px; }}
+ul {{ list-style: none; padding-left: 0; margin: 0; }}
+li {{ display: flex; align-items: center; gap: 14px; padding: 8px 12px; margin: 6px 0;
+      border: 2.5px solid #111; border-radius: 255px 14px 225px 14px / 14px 225px 14px 255px; }}
+li:nth-child(even) {{ border-radius: 14px 225px 14px 255px / 255px 14px 225px 14px; }}
+.pos {{ min-width: 28px; text-align: right; color: #666; }}
+.tag {{ font-size: 0.75em; border: 1.5px solid #111; padding: 0 10px; min-width: 70px; text-align: center;
+        border-radius: 20px 8px 18px 10px / 10px 18px 8px 20px; }}
+a {{ color: #111; text-decoration: none; }} a:hover {{ text-decoration: underline wavy #7c3aed; }}
+li.here {{ border-color: #2f6fdb; border-width: 3.5px; }}
+.you {{ margin-left: auto; color: #2f6fdb; font-size: 0.85em; }}
+.missing {{ color: #999; text-decoration: line-through; }}
+.sig {{ text-align: right; color: #666; font-size: 0.85em; margin: 40px 0 24px; }}
 </style></head><body>
-<h1>{COURSE_EMOJI} {COURSE_NAME} — curriculum</h1>
-<div class="sub">{len(CURRICULUM)} items across {len(stages)} stages. Click any title to open the lesson.</div>
+{cover_html}
+<div class="sub">{len(CURRICULUM)} items across {len(stages)} stages. click a title to open the lesson.</div>
 {chr(10).join(rows_html)}
+<div class="sig">AE Handbook</div>
 </body></html>
 """
     fd, tmp_path = tempfile.mkstemp(suffix="_curriculum.html", prefix=f"{COURSE_NAME}_")
