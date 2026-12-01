@@ -26,11 +26,17 @@ export PATH="$HOME/tl-bin:$PATH"
 
 Read it: "set PATH to my `tl-bin` folder, a colon, then everything PATH already had". The new folder goes **first**, so the shell searches it first.
 
+![The export PATH line is split into my folder $HOME/tl-bin, a colon, and the old $PATH, producing a new PATH where tl-bin is searched first.](../../images/stage5/path_add/01_path_formula.png)
+
 Three rules:
 
 1. **Always keep `:$PATH` at the end.** Without it you throw away the whole list and `ls` stops working.
 2. **Use `$HOME`, not `~`, inside quotes.** Inside quotes the shell does not expand `~`, so PATH would contain a literal `~`, and zsh will not find programs there. `$HOME` works every time.
 3. **Quote the value.** It protects you from folder names with spaces.
+
+![Inside quotes $HOME expands to a real folder on Mac and WSL, but a ~ stays a plain tilde and the folder is not found.](../../images/stage5/path_add/02_home_vs_tilde.png)
+
+![Forgetting :$PATH leaves only tl-bin on PATH, so ls fails with command not found. Closing the window or restoring the backup fixes it.](../../images/stage5/path_add/05_forgot_path.png)
 
 ## Step 1: back up (always first)
 
@@ -55,6 +61,8 @@ $ echo 'export PATH="$HOME/tl-bin:$PATH"' >> ~/.bashrc     # WSL
 
 **Single** quotes on the outside are important here. They stop the shell from filling in `$HOME` and `$PATH` right now. You want the file to contain the words `$HOME` and `$PATH`, so they get filled in each time a window opens.
 
+![Single quotes write the words $HOME and $PATH into the file as typed, while double quotes fill them in right away and write one giant fixed line.](../../images/stage5/path_add/03_single_vs_double.png)
+
 ## Step 3: load it and test it
 
 ```bash
@@ -69,6 +77,8 @@ The first line should be your home folder followed by `/tl-bin`. Put a program i
 $ cp some-script ~/tl-bin/
 $ some-script
 ```
+
+![A folder tree with tl-bin under the home folder holding learn-hello. From the home folder, typing learn-hello runs it, and which shows its path on Mac and WSL.](../../images/stage5/path_add/04_run_from_home.png)
 
 (The program needs the `x` permission, from the `chmod` lesson.)
 

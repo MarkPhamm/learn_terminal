@@ -11,6 +11,8 @@ Logs, settings, data files and code are all text files. Reading them in the term
 | `head` | The beginning | Prints the first lines |
 | `tail` | The end | Prints the last lines |
 
+![Four file drawings. cat prints the whole of a short file, less shows a long file one screen at a time, head shows the first lines, tail shows the last lines.](../../images/stage2/read_files/01_pick_tool.png)
+
 ## `cat`: print everything
 
 ```bash
@@ -26,6 +28,8 @@ $ cat -n poem.txt
      1  Roses are red,
      2  Terminals are black,
 ```
+
+![Left: poem.txt with its four lines. Right: the output of cat -n poem.txt, the same four lines with the numbers 1 to 4 in front.](../../images/stage2/read_files/02_cat_n.png)
 
 For a very long file `cat` scrolls past in a blur and you only see the end. Use something else.
 
@@ -45,6 +49,8 @@ $ less server.log
 | **/word** then **Enter** | Search for `word`. Press **n** for the next match |
 | **q** | **Quit.** Back to the prompt |
 
+![Left: the screen of less server.log showing heartbeat lines and a colon prompt at the bottom. Right: the keys space for next page, b for back a page, /word to search, and q to quit.](../../images/stage2/read_files/03_less_keys.png)
+
 If the terminal seems stuck after you opened a file, press **q**.
 
 ## `head` and `tail`: the start and the end
@@ -62,7 +68,11 @@ $ tail -n 1 server.log
 
 `tail -n 1` is "just the last line". `head -n 1` is "just the first line".
 
+![A 120-line server.log. head -n 3 copies lines 1, 2 and 3 into an output box. tail -n 1 copies only line 120.](../../images/stage2/read_files/04_head_tail.png)
+
 For log files that are still being written, `tail -f server.log` follows the file and shows new lines as they appear. Press **Ctrl + C** to stop it.
+
+![tail -f server.log shows the last heartbeat lines and a new line 121 appears by itself. Ctrl plus C stops it.](../../images/stage2/read_files/05_tail_f.png)
 
 ## Mac vs WSL
 

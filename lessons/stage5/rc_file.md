@@ -4,6 +4,8 @@
 
 Every time you open a terminal, the shell (the program that reads your commands) starts up. First it reads a **settings file** and runs every line in it. This is where you keep your own shortcuts and settings, so you do not retype them every day.
 
+![Opening a new window starts the shell, which reads the rc file line by line before the prompt appears. The file is ~/.zshrc on Mac and ~/.bashrc on WSL.](../../images/stage5/rc_file/01_open_window.png)
+
 Config files are called **rc files** ("run commands"). They are text files in your home folder. Their names start with a dot, which makes them **hidden** (you used `ls -a` in stage 1).
 
 ## Which file is mine?
@@ -22,6 +24,8 @@ $ echo $SHELL
 If it says something else, ask your instructor before going further. In this course, the rest of stage 5 calls your file "your rc file". Wherever you see `~/.zshrc`, WSL students use `~/.bashrc` instead. Both are shown in every command.
 
 `~` means your home folder. `~/.zshrc` is the file `.zshrc` in your home folder.
+
+![echo $SHELL gives /bin/zsh, so the file is ~/.zshrc on Mac, or /bin/bash, so the file is ~/.bashrc on WSL.](../../images/stage5/rc_file/02_which_file.png)
 
 ## Step 1: always make a backup
 
@@ -59,6 +63,8 @@ $ cp ~/.zshrc.bak ~/.zshrc      # Mac
 $ cp ~/.bashrc.bak ~/.bashrc    # WSL
 ```
 
+![The rc file is copied to a .bak file with cp, and an arrow shows copying it back to undo. Names are shown for Mac and WSL.](../../images/stage5/rc_file/03_backup.png)
+
 ## Step 2: read it
 
 ```bash
@@ -83,6 +89,8 @@ $ echo '# hello from me' >> ~/.bashrc     # WSL
 - **One** arrow `>` would **replace the whole file**. Do not do that. (This is why we made a backup.)
 - Put the text in single quotes `'...'`.
 
+![>> adds the new line to the end of the file, while > replaces the whole file and the old lines are gone.](../../images/stage5/rc_file/04_append_overwrite.png)
+
 ### Way B: edit with `nano`
 
 `nano` is a small text editor inside the terminal. It is installed on Mac and on Ubuntu.
@@ -98,6 +106,8 @@ Use the arrow keys to move. Type normally. At the bottom you see the commands. `
 |------|--------------|
 | **Ctrl + O**, then **Enter** | Save ("write Out") |
 | **Ctrl + X** | Exit |
+
+![A nano screen with two lines of text and the bottom bar showing ^O Write Out and ^X Exit, with the keys to save and exit.](../../images/stage5/rc_file/05_nano.png)
 
 Scroll to the end of the file with **Ctrl + V** or the arrow keys before typing.
 

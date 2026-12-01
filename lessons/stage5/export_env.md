@@ -10,6 +10,8 @@ $ echo $GREETING
 hello
 ```
 
+![A box named GREETING holds hello. Setting it uses no dollar sign, and reading it with echo $GREETING prints hello.](../../images/stage5/export_env/01_variable_box.png)
+
 ## What is an environment variable?
 
 A plain variable lives only inside your shell. Programs that your shell starts cannot see it.
@@ -33,6 +35,8 @@ child sees: hello
 
 Before `export` the child sees nothing. After it, the child sees the value. You can also do both at once: `export GREETING=hello`.
 
+![Before export a child program cannot see the shell variable GREETING, and after export it sees hello.](../../images/stage5/export_env/02_child_cant_see.png)
+
 ## Variables you already have
 
 ```bash
@@ -41,6 +45,8 @@ $ echo $USER       # your username
 $ echo $SHELL      # your shell
 $ env              # print every environment variable
 ```
+
+![A table of HOME, USER and SHELL values on Mac and on WSL, plus env which prints every variable.](../../images/stage5/export_env/03_env_have.png)
 
 Names are CAPITAL letters with underscores by convention.
 
@@ -80,13 +86,17 @@ $ echo $LEARN_TERMINAL_NAME
 Sam
 ```
 
+![An export line appended to the rc file is loaded by source, and echo $LEARN_TERMINAL_NAME then prints Sam in every new window.](../../images/stage5/export_env/05_keep_it.png)
+
 ## Quotes matter
 
 | You write | Result |
 |-----------|--------|
-| `export NAME=Sam Lee` | Error. The space splits it. |
+| `export NAME=Sam Lee` | Wrong. No error, but NAME is only `Sam`. The space splits it. |
 | `export NAME="Sam Lee"` | Works. Quote values with spaces. |
 | `export NAME = "Sam"` | Error. No spaces around `=`. |
+
+![Three export commands: an unquoted value with a space is wrong, a quoted value is right, and spaces around the equals sign are wrong.](../../images/stage5/export_env/04_quotes.png)
 
 ## Secrets
 

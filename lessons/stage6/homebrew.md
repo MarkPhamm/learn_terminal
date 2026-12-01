@@ -6,6 +6,8 @@ On your phone you install apps from an app store. A **package manager** is the s
 
 On Mac the package manager is **Homebrew**. Its command is `brew`.
 
+![Left: a phone with an app store and get buttons that install an app. Right: a terminal running brew install tree, which installs the tree tool. Same idea, different place.](../../images/stage6/homebrew/01_app_store.png)
+
 | Command | What it does |
 |---------|--------------|
 | `brew install tree` | Installs a package called `tree` |
@@ -18,6 +20,8 @@ On Mac the package manager is **Homebrew**. Its command is `brew`.
 
 - **`tree`** draws a folder as a tree, so you see everything inside it at once.
 - **`jq`** reads and filters JSON, a common format for data. You will meet it again in the data courses.
+
+![Left: tree notes prints a folder as a tree with archive, ideas.txt and todo.txt. Right: jq .name user.json picks the value "sam" out of a JSON file.](../../images/stage6/homebrew/05_tree_jq.png)
 
 ## Install Homebrew
 
@@ -44,9 +48,15 @@ eval "$(/opt/homebrew/bin/brew shellenv)"
 - The first two lines append (`>>`) the setup line to the file `~/.zprofile`, which zsh reads every time you open a terminal.
 - The third line applies it to the terminal you are in right now.
 
+![A new terminal opens, zsh reads the file ~/.zprofile, runs the brew shellenv line, and the PATH list gets /opt/homebrew/bin at the front.](../../images/stage6/homebrew/04_zprofile_load.png)
+
 If your Mac has an Intel chip, Homebrew lives in `/usr/local` and already works. Skip this step. Not sure which chip you have? Run `uname -m`: `arm64` means Apple chip, `x86_64` means Intel.
 
+![Running uname -m prints arm64 on Apple chips, which means Homebrew lives in /opt/homebrew and is not on PATH yet, or x86_64 on Intel, which means /usr/local and it already works.](../../images/stage6/homebrew/02_chip_check.png)
+
 Prefer to copy the exact lines the installer printed. They are always correct for your machine.
+
+![Two rows of PATH folders. Before: brew is not found in any of them and zsh says command not found. After: /opt/homebrew/bin is first in the list, so brew is found.](../../images/stage6/homebrew/03_path_fix.png)
 
 ## Check it works
 

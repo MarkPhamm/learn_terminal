@@ -22,6 +22,8 @@ $ sleep 300
 
 On a Mac this is the **Control** key, not **Cmd**. (Cmd + C copies text, as normal.)
 
+![A stuck sleep 300 with no prompt, the Ctrl plus C keys, and the same window with ^C and the prompt back.](../../images/stage4/processes/02_ctrl_c.png)
+
 ## See processes: `ps`
 
 ```bash
@@ -30,6 +32,8 @@ $ ps
  4210 ttys001    0:00.05 -zsh
  4488 ttys001    0:00.00 ps
 ```
+
+![Output of ps with the PID column highlighted, and labels showing that the rows are the shell and the ps command itself.](../../images/stage4/processes/01_pid.png)
 
 By itself `ps` only shows the processes in your current window. To see everything running on the computer:
 
@@ -54,6 +58,8 @@ $ pgrep sleep
 5120
 ```
 
+![The lines of ps aux flow through grep sleep, leaving the sleep 300 line with PID 5120 and the grep line itself, then pgrep sleep prints just 5120.](../../images/stage4/processes/03_ps_grep.png)
+
 ## Stop a process by PID: `kill`
 
 Open a **second** terminal window. In the first one run `sleep 300` again. In the second:
@@ -65,6 +71,8 @@ $ kill 5120
 ```
 
 Back in the first window: it prints `Terminated` and the prompt returns.
+
+![Window 2 runs pgrep sleep and kill 5120, and window 1 shows Terminated. Below, kill asks nicely and kill -9 forces it as a last resort.](../../images/stage4/processes/04_kill.png)
 
 `kill` sends a polite "please stop" (signal **TERM**). A stuck program may ignore it. The forceful version cannot be ignored:
 
@@ -91,6 +99,8 @@ $ sleep 300 &
 
 `5201` is the PID. You can now keep typing. `jobs` lists background jobs in this window. `kill %1` stops job number 1.
 
+![A foreground sleep 300 with no prompt next to sleep 300 & which prints [1] 5201 and gives the prompt back, with a waving stick figure.](../../images/stage4/processes/05_background.png)
+
 ## Watch live: `top`
 
 ```bash
@@ -105,6 +115,8 @@ $ top
 | Sort by CPU | `top -o cpu` | `top` (default), or press `P` |
 | Sort by memory | `top -o mem` | press `M` |
 | Friendly alternative | **Activity Monitor** app | `htop` (install it in stage 6) |
+
+![A top screen with PID, %CPU and COMMAND rows and a key q to quit, next to a table of Mac and WSL keys for quitting and sorting by CPU or memory.](../../images/stage4/processes/06_top.png)
 
 On WSL, `top` only shows Linux processes. Windows programs are not in the list. Use Task Manager (Ctrl + Shift + Esc) for those.
 

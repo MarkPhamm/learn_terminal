@@ -42,6 +42,7 @@ table{border-collapse:collapse;width:100%}th,td{border:1px solid #ddd;padding:8p
 </tr>
 </tbody>
 </table>
+<p><img alt="Nested boxes showing folders inside folders: Users contains sam, which contains projects, which holds photos, documents, music and notes.txt. A blue arrow marks projects as you are here, and captions say pwd shows where I am, ls shows what is here, cd goes there." src="../../images/stage1/pwd_ls_cd/01_folders_inside.png" /></p>
 <h2>How to read the examples</h2>
 <p>Lines that start with <code>$</code> show something you type. <strong>Do not type the <code>$</code></strong>, it is just the prompt. The lines under it are what the terminal prints back.</p>
 <p>Press <strong>Enter</strong> after every command to run it.</p>
@@ -51,11 +52,13 @@ table{border-collapse:collapse;width:100%}th,td{border:1px solid #ddd;padding:8p
 </code></pre>
 <p>The answer is a <strong>path</strong>: a list of folders separated by <code>/</code>. Read it from left to right: start at the top (<code>/</code>), go into <code>Users</code>, then <code>sam</code>, then <code>projects</code>.</p>
 <p>On Windows with WSL the path looks like <code>/home/sam/projects</code>. Same idea.</p>
+<p><img alt="The path /Users/sam/projects drawn as boxes from the root slash down through Users, sam and projects with a blue you are here arrow, and the WSL version /home/sam/projects below it." src="../../images/stage1/pwd_ls_cd/02_pwd_path.png" /></p>
 <h2><code>ls</code> — what is here?</h2>
 <pre><code class="language-bash">$ ls
 photos    documents    music    notes.txt
 </code></pre>
 <p>You see the names of the files and folders inside the current folder. <code>ls</code> only looks. It never changes anything.</p>
+<p><img alt="A terminal running ls whose output photos, documents and music is circled as folders and notes.txt is circled in blue as a file, with a note that ls only looks and changes nothing." src="../../images/stage1/pwd_ls_cd/03_ls_output.png" /></p>
 <h2><code>cd</code> — go into a folder</h2>
 <pre><code class="language-bash">$ cd documents
 $ pwd
@@ -73,6 +76,7 @@ $ cd ..
 $ pwd
 /Users/sam/projects/documents
 </code></pre>
+<p><img alt="Three paths stacked: /Users/sam/projects, then after cd documents the path gains documents, then after cd school it gains school; a blue arrow labeled cd dot dot climbs back up to the documents path." src="../../images/stage1/pwd_ls_cd/04_cd_down_up.png" /></p>
 <p>Three more shortcuts to remember:</p>
 <table>
 <thead>
@@ -96,11 +100,13 @@ $ pwd
 </tr>
 </tbody>
 </table>
+<p><img alt="A vertical chain sam, projects, documents, school with school highlighted as you are here. A blue arrow labeled cd dot dot goes up one level, and a long arrow labeled cd tilde, or just cd, goes all the way to sam, the home folder." src="../../images/stage1/pwd_ls_cd/05_cd_shortcuts.png" /></p>
 <h2>Two tricks that save lots of typing</h2>
 <ul>
 <li><strong>Tab completion.</strong> Type the first few letters of a name and press <strong>Tab</strong>. The terminal finishes the name for you. Press Tab twice to see all the options.</li>
 <li><strong>Up arrow.</strong> Press the <strong>Up arrow</strong> key to bring back the previous command. Press it again to go further back.</li>
 </ul>
+<p><img alt="A happy stick figure beside two examples: typing cd doc then pressing Tab gives cd documents/, and pressing the up arrow key brings back the last command, cd documents." src="../../images/stage1/pwd_ls_cd/06_tab_up.png" /></p>
 <h2>Common mistakes</h2>
 <ul>
 <li><strong><code>cd: no such file or directory</code></strong>: you misspelled the name, or the folder is not inside the current folder. Run <code>ls</code> to see what is really there.</li>

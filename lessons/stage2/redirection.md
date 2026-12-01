@@ -24,6 +24,8 @@ $ cat greeting.txt
 hello
 ```
 
+![The command echo hello can send hello to the screen, or with > greeting.txt put hello into the file greeting.txt and leave the screen empty.](../../images/stage2/redirection/01_where_output_goes.png)
+
 **Warning:** `>` **replaces** everything in the file. If `greeting.txt` already had 100 lines, they are all gone. If the file does not exist, `>` creates it.
 
 ```bash
@@ -52,6 +54,8 @@ An easy way to remember: one arrow replaces, two arrows add.
 | `>` | redirect | Write to the file, **erasing** old content |
 | `>>` | append | Add to the **end**, keeping old content |
 
+![Top: a.txt holds first. echo second > a.txt replaces it, so a.txt holds only second. Bottom: echo second >> a.txt adds to the end, so a.txt holds first and second.](../../images/stage2/redirection/02_replace_vs_append.png)
+
 ## Other commands work too
 
 Any command with output can be redirected:
@@ -63,6 +67,8 @@ $ cat part1.txt part2.txt > combined.txt
 
 The second one is where `cat` gets its name: it **concatenates** (joins) files. The result is `part1.txt` followed by `part2.txt`.
 
+![part1.txt holds apple and part2.txt holds banana. cat part1.txt part2.txt > combined.txt makes combined.txt with apple then banana.](../../images/stage2/redirection/03_cat_join.png)
+
 ## Quotes
 
 Put your text in quotes, especially with spaces or special characters:
@@ -72,6 +78,8 @@ $ echo "Tuesday: learned about redirection" >> diary.txt
 ```
 
 Use **single quotes** `'like this'` if your text contains `!`. In both zsh and bash, `!` followed by a letter inside double quotes can make the shell look for an old command (`event not found`).
+
+![Left: echo with double quotes around text containing ! gives event not found. Right: the same text in single quotes is added to the end of diary.txt.](../../images/stage2/redirection/05_quotes.png)
 
 ## Mac vs WSL
 
@@ -83,3 +91,5 @@ Use **single quotes** `'like this'` if your text contains `!`. In both zsh and b
 - **Redirecting a file into itself.** `cat a.txt > a.txt` empties the file before it is read. Never do this.
 - **`zsh: event not found` or `bash: !: event not found`.** The text has a `!` in double quotes. Use single quotes.
 - **Nothing appears on screen.** That is expected. The output went into the file. Check it with `cat`.
+
+![A worried stick figure beside three steps. The file has text, then the > empties it first, then cat reads nothing, so the data is lost.](../../images/stage2/redirection/04_self_redirect.png)
