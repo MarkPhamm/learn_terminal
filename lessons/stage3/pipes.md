@@ -15,6 +15,8 @@ $ grep WARN server.log | wc -l
 
 `grep` finds the lines that say WARN. Instead of printing them, the pipe hands them to `wc -l`, which counts them.
 
+![Three boxes joined by pipe bars. The first box is orders.csv, the second is its country column from cut, the third is only the first three lines from head. The output of one becomes the input of the next.](../../images/stage3/pipes/01_pipe_flow.png)
+
 **Where is the `|` key?** On most keyboards it is **Shift + backslash** (`\`). On a Mac keyboard it is above the Return key. On some layouts you need **Alt Gr** or **Option**.
 
 ## Four helper commands
@@ -57,6 +59,8 @@ Canada
 Canada
 ```
 
+![A table of orders.csv with the country column highlighted. cut -d, -f3 prints only that column: country, Canada, Canada, Vietnam, Japan, Vietnam.](../../images/stage3/pipes/02_cut_column.png)
+
 ## `sort` before `uniq`: the golden rule
 
 `uniq` only removes duplicates that sit **next to each other**. So you nearly always sort first:
@@ -74,6 +78,8 @@ $ cut -d, -f3 orders.csv | sort | uniq -c
   12 Japan
 ```
 
+![Left: uniq alone on an unsorted list of countries leaves duplicates. Right: sorting first puts equal names together, so uniq -c gives 3 Canada, 2 Japan, 3 Vietnam.](../../images/stage3/pipes/03_sort_uniq.png)
+
 ## Rank the results
 
 To see the biggest count first, sort again with `-rn` (**r**everse, **n**umeric) and take the first line with `head`:
@@ -84,7 +90,11 @@ $ cut -d, -f3 orders.csv | tail -n +2 | sort | uniq -c | sort -rn | head -1
 
 Read it left to right, one step at a time: pick the country column, drop the header, sort, count the groups, put the biggest first, keep one line.
 
+![Six boxes for the six steps of a pipeline on the product column, each with a sample of its output. The last one prints 39 webcam, the most ordered product.](../../images/stage3/pipes/04_full_pipeline.png)
+
 **Tip:** build pipes one piece at a time. Run the first command, look at the output, then add `| next` and run again.
+
+![A stick figure beside three numbered commands. Each step adds one pipe and shows its output: first the country names, then sorted, then counted with uniq -c.](../../images/stage3/pipes/05_build_up.png)
 
 ## Save the result
 

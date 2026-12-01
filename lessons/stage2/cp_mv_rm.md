@@ -10,6 +10,8 @@ $ cp report.txt report_backup.txt
 
 Now there are two files. The original is untouched.
 
+![Before: one file, report.txt. After cp report.txt report_backup.txt: two files with the same text, report.txt and report_backup.txt.](../../images/stage2/cp_mv_rm/01_cp_copy.png)
+
 To copy a file **into a folder**, give the folder as the destination:
 
 ```bash
@@ -30,6 +32,8 @@ $ cp -r photos photos_backup
 $ mv todo.txt archive/
 ```
 
+![Three boxes. Before: todo.txt next to an archive folder. After cp: todo.txt is still there and a copy is inside archive. After mv: todo.txt is crossed out and gone, the only file is inside archive.](../../images/stage2/cp_mv_rm/02_cp_vs_mv.png)
+
 `mv` is also how you **rename** a file. Renaming is just "moving it to a new name":
 
 ```bash
@@ -37,6 +41,8 @@ $ mv teh_notes.txt the_notes.txt
 ```
 
 Folders can be moved and renamed the same way, and you do not need `-r`.
+
+![A stick figure points at a file named teh_notes.txt. After mv teh_notes.txt the_notes.txt the same file with the same text has the new name the_notes.txt.](../../images/stage2/cp_mv_rm/03_rename.png)
 
 ## `rm`: delete
 
@@ -47,6 +53,8 @@ $ rm junk.tmp
 ```
 
 **There is no trash can and no undo.** The file is gone for good. Be careful.
+
+![Left: rm junk.tmp sends the file into nothing, gone for good with no undo. Right: dragging a file to the Finder Trash keeps it in a trash can where you can get it back.](../../images/stage2/cp_mv_rm/04_rm_gone.png)
 
 | Command | What it does |
 |---------|--------------|
@@ -73,6 +81,8 @@ $ rm *.tmp
 ```
 
 Always run `ls *.tmp` first, to see what will match before you `rm` it.
+
+![A list of five files. Only junk1.tmp and junk2.tmp match the pattern *.tmp, so ls *.tmp prints just those two. report.txt, teh_notes.txt and todo.txt do not match.](../../images/stage2/cp_mv_rm/05_wildcard.png)
 
 ## Mac vs WSL
 

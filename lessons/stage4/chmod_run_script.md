@@ -35,6 +35,8 @@ The first column is the permissions. Ignore the first dash. Then read it in thre
 
 A dash `-` means "not allowed". Here nobody has an `x`, so nobody can run the file.
 
+![Ten boxes show -rw-r--r-- split into the ignored first dash, then owner (read and write), group (read only) and others (read only), with a circle on the missing x.](../../images/stage4/chmod_run_script/01_rwx_split.png)
+
 ## Turn on `x`: `chmod`
 
 `chmod` means "change mode".
@@ -46,6 +48,8 @@ $ ls -l script.sh
 ```
 
 Now there are `x` letters. The file can run.
+
+![A row of permission boxes before chmod +x reads -rw-r--r--, an arrow labeled chmod +x script.sh leads to a highlighted row reading -rwxr-xr-x.](../../images/stage4/chmod_run_script/02_chmod_before_after.png)
 
 ### The number version
 
@@ -60,6 +64,8 @@ You will also see `chmod 755 script.sh`. Each digit is one group (owner, group, 
 
 So `755` means: owner can do everything, everyone else can read and run. `644` is a normal text file. For this course, `chmod +x` and `chmod 755` give the same result.
 
+![Permission 755 split into owner 7 = rwx (4+2+1), group 5 = r-x and others 5 = r-x, with 644 shown below as rw- r-- r--.](../../images/stage4/chmod_run_script/03_numbers.png)
+
 ## Run a script: `./`
 
 ```bash
@@ -67,6 +73,8 @@ $ ./script.sh
 ```
 
 Why the `./`? The `.` means "this folder". Typing just `script.sh` would make the terminal search its list of known programs (you will learn about it in the next lesson) and it will not find your file. `./script.sh` says "the file called script.sh, in this exact folder".
+
+![Left: typing script.sh makes the terminal search PATH folders and find nothing. Right: typing ./script.sh looks in this folder and runs the script.](../../images/stage4/chmod_run_script/04_dot_slash.png)
 
 ## Error messages: Mac vs Windows (WSL)
 
@@ -83,6 +91,8 @@ If you forget the `./`:
 |--------|--------------|
 | Mac (zsh) | `zsh: command not found: script.sh` |
 | WSL (bash) | `script.sh: command not found` |
+
+![Mac and WSL error messages side by side for forgetting chmod and for forgetting the ./, with the fix for each.](../../images/stage4/chmod_run_script/05_errors_mac_wsl.png)
 
 ## Check the mode with a number
 

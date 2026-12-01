@@ -48,6 +48,7 @@ class CurriculumItem:
     verifier: str = ""
     quiz_file: str = ""
     platform: str = ""  # "mac" | "wsl" | "" (shared, always shown)
+    label: str = ""     # curriculum.yaml `title:`; falls back to the id
 
     @property
     def has_verifier(self) -> bool:
@@ -55,7 +56,7 @@ class CurriculumItem:
 
     @property
     def title(self) -> str:
-        return self.id.replace("_", " ").title()
+        return self.label or self.id.replace("_", " ").title()
 
     @property
     def lesson_path(self) -> Path | None:
@@ -117,6 +118,7 @@ def load_curriculum() -> list[CurriculumItem]:
                 verifier=item.get("verifier", ""),
                 quiz_file=item.get("quiz", ""),
                 platform=item.get("platform", ""),
+                label=item.get("title", ""),
             ))
     return items
 

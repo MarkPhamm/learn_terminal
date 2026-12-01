@@ -9,6 +9,8 @@
 - **Themes** change what your prompt looks like (the text before your cursor). Some show the current Git branch.
 - **Plugins** add shortcuts and features, for example short aliases for Git commands.
 
+![Before: the plain zsh prompt sam@macbook ~ %. After: the Oh My Zsh prompt with an arrow, the folder name shop and the Git branch main.](../../images/stage6/oh_my_zsh/01_prompt_before_after.png)
+
 ## Warning: it rewrites `~/.zshrc`
 
 You learned in stage 5 that `~/.zshrc` holds your aliases, exports and PATH changes. The Oh My Zsh installer **replaces** that file with its own template. Oh My Zsh saves your old one as `~/.zshrc.pre-oh-my-zsh`, but do not count on it. **Make your own backup first:**
@@ -18,6 +20,8 @@ cp ~/.zshrc ~/.zshrc.bak
 ```
 
 After the install, open the backup and copy back the lines you still need (your aliases, `export` lines, PATH lines) to the **bottom** of the new `~/.zshrc`. Then run `source ~/.zshrc`.
+
+![Step 1: cp copies ~/.zshrc to ~/.zshrc.bak. Step 2: the installer replaces ~/.zshrc with its own template. Step 3: you copy your alias and export lines from the backup to the bottom of the new file.](../../images/stage6/oh_my_zsh/02_zshrc_backup.png)
 
 ## Install
 
@@ -41,6 +45,8 @@ ZSH_THEME="robbyrussell"
 
 Change the name between the quotes, then run `source ~/.zshrc`. Good starting points: `robbyrussell` (the default), `agnoster` (needs a special font), `random` (a surprise each time you open a terminal). The full list with screenshots is on the Oh My Zsh wiki.
 
+![The new ~/.zshrc file with ZSH_THEME on top for the prompt theme, the plugins line with names separated by spaces, the source line, and a spot at the bottom for your own aliases. Then run source ~/.zshrc.](../../images/stage6/oh_my_zsh/03_zshrc_anatomy.png)
+
 ## Plugins
 
 Plugins are listed in `~/.zshrc`:
@@ -62,8 +68,12 @@ Then add them to the list (separated by spaces, not commas):
 plugins=(git zsh-autosuggestions zsh-syntax-highlighting)
 ```
 
+![The folder ~/.oh-my-zsh/custom/plugins holds example, zsh-autosuggestions and zsh-syntax-highlighting. The names in plugins=(...) must match those folders, separated by spaces and not commas.](../../images/stage6/oh_my_zsh/05_plugin_folders.png)
+
 - `zsh-autosuggestions` shows a grey hint of a past command as you type. Press the **Right arrow** to accept it.
 - `zsh-syntax-highlighting` colors a command green when it is valid and red when it is not.
+
+![Left: zsh-autosuggestions shows a grey hint, tus, after you type git sta, and the Right arrow accepts it. Right: zsh-syntax-highlighting marks ls as valid and lss as a typo.](../../images/stage6/oh_my_zsh/04_plugins.png)
 
 Run `source ~/.zshrc` to try them.
 

@@ -168,3 +168,4 @@ Finished? You're ready for **learn_dbt**, **learn_airflow** or **learn_spark**.
 - Lessons and exercise pages are written in Markdown. To regenerate the HTML: `python3 build_lessons.py [file.md ...]`
 - The full curriculum is in `curriculum.yaml`. Exercise checks are declared there under `shell_checks.rules`; see `verifier/shell.py`.
 - Run the tests: `pytest`
+- Lesson drawings: the source of each one is a small JS file in `drawings/src/<stage>/<lesson>/`, rendered to `images/` with rough.js. To redraw: `cd drawings && npm ci && cd .. && python3 drawings/render.py [file.js ...]`. This needs Google Chrome; set `CHROME=/path/to/chrome` if it isn't in the default Mac location.

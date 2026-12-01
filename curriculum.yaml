@@ -8,16 +8,19 @@ stages:
     title: "Stage 0 — Setup"
     items:
       - id: welcome
+        title: "Welcome to the terminal"
         type: lesson
         file: lessons/stage0/welcome.html
         quiz: quiz/stage0.yaml
 
       - id: mac_terminal
+        title: "Your Mac terminal"
         type: lesson
         platform: mac
         file: lessons/stage0/mac_terminal.html
 
       - id: wsl_install
+        title: "Install WSL on Windows"
         type: lesson
         platform: wsl
         file: lessons/stage0/wsl_install.html
@@ -26,6 +29,7 @@ stages:
     title: "Stage 1 — Navigate"
     items:
       - id: pwd_ls_cd
+        title: "pwd, ls and cd"
         type: exercise
         lesson:   lessons/stage1/pwd_ls_cd.html
         exercise: exercises/stage1/pwd_ls_cd.html
@@ -38,6 +42,7 @@ stages:
               message: "Write the secret word from treasure.txt into answers/pwd_ls_cd.txt (see the exercise page)."
 
       - id: paths
+        title: "Absolute and relative paths"
         type: exercise
         lesson:   lessons/stage1/paths.html
         exercise: exercises/stage1/paths.html
@@ -50,6 +55,7 @@ stages:
               message: "Join the three words from the notes with dashes and write them to answers/paths.txt (see the exercise page)."
 
       - id: hidden_files
+        title: "Hidden files"
         type: exercise
         lesson:   lessons/stage1/hidden_files.html
         exercise: exercises/stage1/hidden_files.html
@@ -62,6 +68,7 @@ stages:
               message: "Write only the secret word from the hidden file into answers/hidden_files.txt (see the exercise page)."
 
       - id: find_the_secret
+        title: "Find the secret"
         type: exercise
         lesson:   lessons/stage1/find_the_secret.html
         exercise: exercises/stage1/find_the_secret.html
@@ -78,6 +85,7 @@ stages:
     title: "Stage 2 — Files"
     items:
       - id: mkdir_touch
+        title: "mkdir and touch"
         type: exercise
         lesson:   lessons/stage2/mkdir_touch.html
         exercise: exercises/stage2/mkdir_touch.html
@@ -93,6 +101,7 @@ stages:
             - {type: path_exists, path: playground/mkdir_touch/project/docs/guide.md, kind: file, message: "File `project/docs/guide.md` not found. Try touch project/docs/guide.md"}
 
       - id: cp_mv_rm
+        title: "cp, mv and rm"
         type: exercise
         lesson:   lessons/stage2/cp_mv_rm.html
         exercise: exercises/stage2/cp_mv_rm.html
@@ -112,6 +121,7 @@ stages:
             - {type: path_absent, path: playground/cp_mv_rm/junk2.tmp, message: "junk2.tmp is still there. Delete it with rm junk2.tmp"}
 
       - id: read_files
+        title: "Read files: cat, less, head, tail"
         type: exercise
         lesson:   lessons/stage2/read_files.html
         exercise: exercises/stage2/read_files.html
@@ -124,6 +134,7 @@ stages:
               message: "Run head -n 1 and tail -n 1 on server.log, join the word and the number with a dash, and write it to answers/read_files.txt."
 
       - id: redirection
+        title: "Redirection: > and >>"
         type: exercise
         lesson:   lessons/stage2/redirection.html
         exercise: exercises/stage2/redirection.html
@@ -140,6 +151,7 @@ stages:
     title: "Stage 3 — Search & Pipes"
     items:
       - id: grep
+        title: "Search text with grep"
         type: exercise
         lesson:   lessons/stage3/grep.html
         exercise: exercises/stage3/grep.html
@@ -156,6 +168,7 @@ stages:
               message: "playground/grep/errors.txt is missing, or has lines that are not ERROR lines. Run: grep ERROR server.log > errors.txt (inside playground/grep)."
 
       - id: find
+        title: "Find files with find"
         type: exercise
         lesson:   lessons/stage3/find.html
         exercise: exercises/stage3/find.html
@@ -185,6 +198,7 @@ stages:
               message: "You deleted too much. Press x to reset the playground and try again."
 
       - id: pipes
+        title: "Pipes: wc, sort, uniq"
         type: exercise
         lesson:   lessons/stage3/pipes.html
         exercise: exercises/stage3/pipes.html
@@ -205,6 +219,7 @@ stages:
     title: "Stage 4 — Permissions & Processes"
     items:
       - id: chmod_run_script
+        title: "chmod and running scripts"
         type: exercise
         lesson:   lessons/stage4/chmod_run_script.html
         exercise: exercises/stage4/chmod_run_script.html
@@ -221,6 +236,7 @@ stages:
               message: "Run ./script.sh and write the code it prints (like LOCK-1234) into answers/chmod_run_script.txt."
 
       - id: which_path
+        title: "which and PATH"
         type: exercise
         lesson:   lessons/stage4/which_path.html
         exercise: exercises/stage4/which_path.html
@@ -237,6 +253,7 @@ stages:
               message: "where.txt is missing or wrong. After adding tools/ to PATH, run: which hello-tl > where.txt (inside playground/which_path)."
 
       - id: processes
+        title: "Processes: ps, kill, Ctrl-C"
         type: lesson
         file: lessons/stage4/processes.html
         quiz: quiz/stage4.yaml
@@ -245,6 +262,7 @@ stages:
     title: "Stage 5 — Shell Config"
     items:
       - id: rc_file
+        title: "Your shell rc file"
         type: exercise
         lesson:   lessons/stage5/rc_file.html
         exercise: exercises/stage5/rc_file.html
@@ -262,6 +280,7 @@ stages:
               message: "Marker line not found in your rc file (~/.zshrc on Mac, ~/.bashrc on WSL). Check echo $SHELL, then: echo '# learn_terminal was here' >> ~/.zshrc"
 
       - id: alias
+        title: "Aliases"
         type: exercise
         lesson:   lessons/stage5/alias.html
         exercise: exercises/stage5/alias.html
@@ -275,6 +294,7 @@ stages:
               message: "alias tl not found (or not 'ls -la'). Add alias tl='ls -la' to ~/.zshrc (Mac) or ~/.bashrc (WSL). Did you save it in the right file?"
 
       - id: export_env
+        title: "Environment variables"
         type: exercise
         lesson:   lessons/stage5/export_env.html
         exercise: exercises/stage5/export_env.html
@@ -288,6 +308,7 @@ stages:
               message: "LEARN_TERMINAL_NAME is empty or not exported. Add export LEARN_TERMINAL_NAME=\"YourName\" to ~/.zshrc (Mac) or ~/.bashrc (WSL)."
 
       - id: path_add
+        title: "Add a folder to PATH"
         type: exercise
         lesson:   lessons/stage5/path_add.html
         exercise: exercises/stage5/path_add.html
@@ -304,6 +325,7 @@ stages:
               message: "learn-hello not found. Copy it: cp playground/path_add/learn-hello ~/tl-bin/ (from the course folder)."
 
       - id: source
+        title: "source: reload your config"
         type: lesson
         file: lessons/stage5/source.html
         quiz: quiz/stage5.yaml
@@ -312,6 +334,7 @@ stages:
     title: "Stage 6 — Tools"
     items:
       - id: homebrew
+        title: "Homebrew"
         type: exercise
         platform: mac
         lesson:   lessons/stage6/homebrew.html
@@ -331,6 +354,7 @@ stages:
               message: "`jq` not found. Run `brew install tree jq`."
 
       - id: apt
+        title: "apt on Ubuntu"
         type: exercise
         platform: wsl
         lesson:   lessons/stage6/apt.html
@@ -347,15 +371,18 @@ stages:
               message: "`jq` not found. Run `sudo apt update` then `sudo apt install -y tree jq`."
 
       - id: oh_my_zsh
+        title: "Oh My Zsh"
         type: lesson
         platform: mac
         file: lessons/stage6/oh_my_zsh.html
 
       - id: terminal_apps
+        title: "Terminal apps"
         type: lesson
         file: lessons/stage6/terminal_apps.html
 
       - id: vscode_code_cmd
+        title: "The VS Code code command"
         type: exercise
         lesson:   lessons/stage6/vscode_code_cmd.html
         exercise: exercises/stage6/vscode_code_cmd.html
@@ -368,11 +395,13 @@ stages:
               message: "`code` not found. Mac: Cmd+Shift+P, then 'Shell Command: Install code command in PATH'. WSL: install VS Code on Windows with 'Add to PATH', then run `wsl --shutdown` in PowerShell and reopen Ubuntu."
 
       - id: wsl_filesystem
+        title: "WSL files: ~ vs /mnt/c"
         type: lesson
         platform: wsl
         file: lessons/stage6/wsl_filesystem.html
 
       - id: uv_python
+        title: "uv and Python"
         type: exercise
         lesson:   lessons/stage6/uv_python.html
         exercise: exercises/stage6/uv_python.html
@@ -393,6 +422,7 @@ stages:
     title: "Stage 7 — Git & SSH"
     items:
       - id: git_config
+        title: "git config"
         type: exercise
         lesson:   lessons/stage7/git_config.html
         exercise: exercises/stage7/git_config.html
@@ -410,6 +440,7 @@ stages:
               message: "No Git email yet. Run: git config --global user.email \"you@example.com\""
 
       - id: ssh_keygen
+        title: "Make an SSH key"
         type: exercise
         lesson:   lessons/stage7/ssh_keygen.html
         exercise: exercises/stage7/ssh_keygen.html
@@ -423,6 +454,7 @@ stages:
               message: "~/.ssh/id_ed25519.pub not found. Run: ssh-keygen -t ed25519 -C \"you@example.com\" (press Enter at the file question)."
 
       - id: github_ssh
+        title: "Connect GitHub over SSH"
         type: exercise
         lesson:   lessons/stage7/github_ssh.html
         exercise: exercises/stage7/github_ssh.html
@@ -436,6 +468,7 @@ stages:
               message: "GitHub did not accept your key. Add ~/.ssh/id_ed25519.pub at github.com/settings/keys, then run `ssh -T git@github.com` yourself. (Passphrase key? Mac: ssh-add --apple-use-keychain ~/.ssh/id_ed25519)"
 
       - id: gh_auth
+        title: "GitHub CLI login"
         type: exercise
         lesson:   lessons/stage7/gh_auth.html
         exercise: exercises/stage7/gh_auth.html

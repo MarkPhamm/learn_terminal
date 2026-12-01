@@ -27,6 +27,8 @@ $ echo $PATH | tr ':' '\n'
 /sbin
 ```
 
+![The colon-separated PATH string is piped through tr and becomes one folder per line.](../../images/stage4/which_path/02_split_path.png)
+
 Your list will look longer and a bit different. The two systems differ:
 
 | System | Typical start of PATH |
@@ -37,6 +39,8 @@ Your list will look longer and a bit different. The two systems differ:
 ## How the search works
 
 You type `ls`. The terminal checks the folders **in order**, from left to right. In each one, it looks for a file named `ls`. The **first one found wins**, and the search stops.
+
+![The command ls hops through five PATH folders from left to right and is found in /bin, so the last two folders are never checked.](../../images/stage4/which_path/01_path_search.png)
 
 ## Where is a program? `which`
 
@@ -62,6 +66,8 @@ If the program is not on your PATH, `which` finds nothing:
 | Mac (zsh) | `hello-tl not found` |
 | WSL (bash) | nothing printed at all |
 
+![Typical PATH folder lists for Mac and WSL side by side, with the Windows /mnt/c folders highlighted on WSL, and what which hello-tl prints on each.](../../images/stage4/which_path/04_mac_vs_wsl.png)
+
 ## "command not found"
 
 ```
@@ -74,6 +80,8 @@ It does **not** mean the program does not exist. It means "**I looked in every f
 1. **The program is not installed.** You typo'd the name or still need to install it.
 2. **It is installed, but in a folder that is not on your PATH.** The terminal cannot see it.
 
+![A puzzled stick figure beside a command not found message: hello-tl is not in any searched PATH folder because it sits in a tools folder that is not on PATH.](../../images/stage4/which_path/03_not_found.png)
+
 You can run a program that is not on PATH by typing its full path: `/home/sam/tools/hello-tl`. Or from inside its folder: `./hello-tl`.
 
 ## Add a folder to PATH, for now
@@ -85,6 +93,8 @@ $ export PATH="/home/sam/tools:$PATH"
 ```
 
 Read it as: "set PATH to the tools folder, then a colon, then whatever PATH was before". Putting the new folder first means it is searched first. If you forget to add `:$PATH` at the end, you wipe the old list and even `ls` stops working. If that happens, close the window and open a new one: it comes back.
+
+![Prepending a folder to PATH puts it first in the search row, while forgetting :$PATH leaves only that folder and then ls cannot be found.](../../images/stage4/which_path/05_prepend.png)
 
 Close the window and the change is gone. Making it permanent is stage 5.
 

@@ -14,12 +14,16 @@ You do not need any experience. We start from zero.
 
 **Shell.** The program running inside the window. It reads what you type, runs it, and prints the answer. Think of the terminal as the *screen* and the shell as the *brain* behind it.
 
+![A hand-drawn terminal window labeled the screen, with an arrow labeled you type going to a shell box labeled the brain, and a blue arrow labeled answer coming back.](../../images/stage0/welcome/01_terminal_vs_shell.png)
+
 | | Mac | Windows (WSL) |
 |---|-----|---------------|
 | App you open | Terminal | Windows Terminal |
 | Shell inside it | **zsh** | **bash** |
 
 zsh and bash are very close cousins. Almost every command in this course works the same in both. Where something differs, the lesson will show both versions.
+
+![Side by side columns: on Mac the app is Terminal, the shell is zsh and the prompt ends with a percent sign; on Windows the app is Windows Terminal, the shell is bash in Ubuntu and the prompt ends with a dollar sign. A blue arrow labeled same commands joins them.](../../images/stage0/welcome/02_mac_vs_windows.png)
 
 **Prompt.** The short piece of text at the start of the line that says "I am ready, type something". It usually shows your user name, your computer name and the folder you are in, and ends with `%` (zsh) or `$` (bash):
 
@@ -30,6 +34,8 @@ sam@MacBook-Pro ~ %
 ```
 sam@DESKTOP-4F2K:~$
 ```
+
+![A Mac prompt broken into parts: sam is you, MacBook-Pro is your computer, the tilde is your folder, and the percent sign means ready. Below it a Windows bash prompt that ends with a dollar sign.](../../images/stage0/welcome/03_prompt_parts.png)
 
 ## Windows students: what is WSL?
 
@@ -45,6 +51,8 @@ hello
 ```
 
 Press **Enter** after every command to run it. A command that works usually prints nothing. That is normal. The terminal speaks up when something goes wrong.
+
+![A stick figure points at a terminal where the dollar sign is crossed out and only echo hello is highlighted as what you type, followed by an enter key, with the answer hello printed below.](../../images/stage0/welcome/04_dont_type_dollar.png)
 
 ## The keys that differ
 
@@ -66,6 +74,8 @@ Yes, on a Mac you use **Cmd** for copy and **Ctrl** for stop. On Windows, **Ctrl
 4. Go back to the course window and press **v** to check your work. If it fails, it tells you what is missing.
 5. Stuck? Press **h** for a hint. There are three hints, each a little more helpful. Press **x** to reset the exercise and start fresh.
 6. Press **n** for the next item.
+
+![A row of four boxes: read lesson, do exercise in a second tab, press v to check, press n for the next item, with a blue arrow looping back from check to the exercise if it fails, and small notes that h gives a hint and x resets.](../../images/stage0/welcome/05_course_loop.png)
 
 Tip: **everyone gets stuck in the terminal**, including people who have used it for twenty years. Making mistakes is how you learn it.
 

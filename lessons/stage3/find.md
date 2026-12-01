@@ -7,6 +7,8 @@
 
 Use `find` when you think "I know a file is somewhere in here, but I forgot where."
 
+![Left: grep looks inside a file at its lines of text. Right: find looks at the names of files and folders.](../../images/stage3/find/01_grep_vs_find.png)
+
 ## The basic shape
 
 ```bash
@@ -23,6 +25,8 @@ $ find . -name "report.txt"
 
 Always type the starting place. `.` means "the folder I am in right now". Linux (WSL) and new Macs let you leave it out, but old Macs do not. Typing `.` works everywhere.
 
+![Left: a folder tree with two summary.txt files circled. Right: find . -name summary.txt prints their two paths under budget.](../../images/stage3/find/02_find_tree.png)
+
 ## Wildcards: the `*` star
 
 `*` stands for "anything". Put quotes around the pattern so the terminal passes the star to `find` instead of expanding it itself.
@@ -34,12 +38,16 @@ $ find . -name "budget*"    # every file that starts with budget
 
 Capital letters matter. `-iname` works like `-name` but ignores case, so `-iname "*.JPG"` also finds `cat.jpg`.
 
+![The star in *.tmp means any name. draft.tmp, backup.tmp and session.tmp match, but notes.tmp.txt does not because it ends in .txt. The three matching paths are listed on the right.](../../images/stage3/find/03_wildcard.png)
+
 ## Only files, or only folders
 
 ```bash
 $ find . -type f -name "*.log"    # f = files only
 $ find . -type d -name "photos"   # d = directories (folders) only
 ```
+
+![Left: -type d finds only the folder archive at ./logs/archive. Right: -type f finds only the files app.log and app-2023.log.](../../images/stage3/find/04_type_f_d.png)
 
 ## Size and age
 
@@ -60,6 +68,8 @@ $ find . -name "*.tmp" -delete   # then delete
 ```
 
 **Warning:** `-delete` has no undo, no trash can. Run the command **without** `-delete` first, read the list, and only then add `-delete`. It is the same on Mac and WSL.
+
+![A thoughtful stick figure beside two steps. Step 1 lists the three .tmp files. Step 2 adds -delete and the files are gone with no undo and no trash.](../../images/stage3/find/05_look_first.png)
 
 ## Reading the output
 
