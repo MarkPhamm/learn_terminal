@@ -1,0 +1,6 @@
+# curriculum.yaml — defines every lesson and exercise in the terminal-learn course.
+#
+# Item IDs are descriptive (no numeric prefix) so reordering is just shuffling
+# lines in this file. See CLAUDE.md for the item format.
+
+stages: []
