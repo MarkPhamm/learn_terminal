@@ -84,6 +84,7 @@ def show_prompt(item: CurriculumItem) -> None:
         parts.append("[bold]v[/]:verify")
     parts.append("[bold]n[/]:next")
     parts.append("[bold]p[/]:previous")
+    parts.append("[bold]c[/]:curriculum")
     if item.type == "exercise":
         parts.append("[bold]x[/]:reset-exercise")
     parts.append("[bold]r[/]:reset-progress")
@@ -329,6 +330,8 @@ def interactive_session() -> None:
         elif cmd == "p":
             state = load_state()
             item = action_previous(item, state)
+        elif cmd == "c":
+            curriculum()
         elif cmd == "x":
             if item.type == "lesson":
                 console.print("\n[dim]Nothing to reset for a lesson.[/]")
