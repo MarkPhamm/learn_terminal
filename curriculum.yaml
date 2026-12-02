@@ -481,3 +481,9 @@ stages:
               cmd: "gh auth status 2>&1"
               expect: "Logged in to github.com"
               message: "Not logged in to GitHub. Install gh, then run `gh auth login`."
+
+      - id: gh_daily
+        title: "Daily gh commands"
+        type: lesson
+        file: lessons/stage7/gh_daily.html
+        quiz: quiz/stage7.yaml

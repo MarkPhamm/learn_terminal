@@ -67,3 +67,31 @@ questions:
     explanation: |
       `gh auth login` starts the guided login. Check it afterwards with `gh auth status`.
     related_item: gh_auth
+
+  - id: stage7_06
+    difficulty: medium
+    type: multiple_choice
+    prompt: "You pushed the branch `add-list` and want GitHub to show a pull request for it. You are on that branch in your repo folder. Which command does it?"
+    options:
+      a: "`gh repo create`"
+      b: "`gh pr list`"
+      c: "`gh pr create`"
+      d: "`gh browse --settings`"
+    answer: c
+    explanation: |
+      `gh pr create` opens a pull request from the branch you are on. Add `--fill` to take the title and body from your commits. `gh pr list` only shows PRs that already exist.
+    related_item: gh_daily
+
+  - id: stage7_07
+    difficulty: easy
+    type: multiple_choice
+    prompt: "`gh pr list` prints `failed to run git: fatal: not a git repository`. What is the usual fix?"
+    options:
+      a: "Run `gh auth login` again"
+      b: "`cd` into a repo folder, or add `--repo OWNER/REPO`"
+      c: "Use `sudo gh pr list`"
+      d: "Delete `~/.ssh`"
+    answer: b
+    explanation: |
+      `gh pr list` needs to know which repo to ask about. Inside a repo folder it finds out by itself. Elsewhere, name it with `--repo OWNER/REPO`.
+    related_item: gh_daily
