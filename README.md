@@ -130,7 +130,7 @@ The course runs in one terminal window. **Do the exercises in a second window or
 
 ### Keys
 
-![Hand-drawn keycaps for l lesson, v verify, h hint, n next, p previous, x reset exercise, q quit, pressed in the course window.](images/readme/readme_keys.png)
+![Hand-drawn keycaps for l lesson, v verify, h hint, n next, p previous, c curriculum, x reset exercise, q quit, pressed in the course window.](images/readme/readme_keys.png)
 
 | Key | Action |
 | --- | --- |
