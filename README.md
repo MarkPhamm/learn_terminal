@@ -165,7 +165,7 @@ terminal-learn reset            # start over AND wipe playground/ and answers/
 | 4 Permissions & Processes | `chmod` and running scripts · `which` and `PATH` · `ps` `kill` Ctrl-C |
 | 5 Shell Config | `~/.zshrc` / `~/.bashrc` · `alias` · `export` · adding to `PATH` · `source` |
 | 6 Tools | Homebrew (Mac) / apt (WSL) · Oh My Zsh · terminal apps · VSCode `code` · WSL files · uv |
-| 7 Git & SSH | `git config` · `ssh-keygen` · GitHub SSH · `gh auth login` |
+| 7 Git & SSH | `git config` · `ssh-keygen` · GitHub SSH · `gh auth login` · daily `gh` commands |
 
 ## Next steps
 
